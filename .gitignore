@@ -51,3 +51,6 @@ APC_Members_Register.csv
 /.mongo-local/
 /reports/output/
 !.env.example
+
+.vercel
+.env*

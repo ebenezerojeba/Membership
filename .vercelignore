@@ -1,0 +1,13 @@
+# Never upload membership data, local databases or secrets to Vercel
+*.xlsx
+*.xls
+*.csv
+.env
+.env.*
+!.env.example
+.mongo-local/
+reports/output/
+docs/data-audit/
+node_modules/
+.next/
+coverage/
