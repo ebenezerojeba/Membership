@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-11-27T07:24:30.631Z",
+  "file": {
+    "name": "APC Members Register.xlsx",
+    "sizeBytes": 59689928,
+    "sha256": "bb3ffbbcd5785b2b5b274274d339ae11f4521e371ab58fedf8beb3b8886abf6a",
+    "type": "xlsx",
+    "sheetHeaders": [
+      "member_id",
+      "first_name",
+      "middle_name",
+      "last_name",
+      "home_phone",
+      "state",
+      "lga",
+      "ward",
+      "registration_date"
+    ],
+    "mapping": {
+      "member_id": "member_id",
+      "first_name": "first_name",
+      "middle_name": "middle_name",
+      "last_name": "last_name",
+      "home_phone": "home_phone",
+      "state": "state",
+      "lga": "lga",
+      "ward": "ward",
+      "registration_date": "registration_date"
+    }
+  },
+  "rows": {
+    "total": 900499,
+    "valid": 900499,
+    "quarantined": 0,
+    "complete": 890769,
+    "incomplete": 9730,
+    "withWarnings": 9867
+  },
+  "missingValues": {
+    "member_id": 0,
+    "first_name": 0,
+    "middle_name": 83351,
+    "last_name": 0,
+    "home_phone": 0,
+    "state": 0,
+    "lga": 0,
+    "ward": 0,
+    "registration_date": 0
+  },
+  "cellTypes": {
+    "member_id": {
+      "string": 900499
+    },
+    "first_name": {
+      "string": 900498,
+      "formula/rich": 1
+    },
+    "middle_name": {
+      "string": 817148,
+      "empty": 83351
+    },
+    "last_name": {
+      "string": 900498,
+      "formula/rich": 1
+    },
+    "home_phone": {
+      "string": 899552,
+      "number": 947
+    },
+    "state": {
+      "string": 900499
+    },
+    "lga": {
+      "string": 900499
+    },
+    "ward": {
+      "string": 900499
+    },
+    "registration_date": {
+      "date": 900499
+    }
+  },
+  "memberIds": {
+    "unique": 900499,
+    "duplicateRows": 0,
+    "patterns": {
+      "AAA999999999999": 900499
+    }
+  },
+  "duplicateRecords": {
+    "exactDuplicateRows": 0
+  },
+  "phones": {
+    "classes": {
+      "valid": 875296,
+      "phone_extra_leading_zero": 15115,
+      "invalid_phone": 9730,
+      "phone_missing_leading_zero": 358
+    },
+    "shared": {
+      "groups": 241,
+      "rowsInvolved": 482,
+      "maxPerGroup": 2
+    }
+  },
+  "possibleDuplicatePersons": {
+    "groups": 7,
+    "rowsInvolved": 14,
+    "maxPerGroup": 2
+  },
+  "registrationDates": {
+    "min": "2025-07-23T00:00:00.000Z",
+    "max": "2026-10-24T00:00:00.000Z",
+    "byMonth": {
+      "2026-05": 91,
+      "2026-04": 8526,
+      "2026-02": 212464,
+      "2026-01": 679312,
+      "2025-07": 59,
+      "2026-03": 13,
+      "2025-12": 31,
+      "2026-07": 2,
+      "2026-10": 1
+    }
+  },
+  "geography": {
+    "states": {
+      "LAGOS": 900499
+    },
+    "lgas": {
+      "AGEGE": 28072,
+      "AJEROMI/IFELODUN": 37950,
+      "ALIMOSHO": 98331,
+      "AMUWO-ODOFIN": 34590,
+      "APAPA": 23430,
+      "BADAGRY": 41751,
+      "EPE": 40400,
+      "ETI-OSA": 37899,
+      "IBEJU/LEKKI": 42960,
+      "IFAKO-IJAYE": 46826,
+      "IKEJA": 37308,
+      "IKORODU": 98842,
+      "KOSOFE": 52308,
+      "LAGOS ISLAND": 29594,
+      "LAGOS MAINLAND": 39253,
+      "MUSHIN": 41637,
+      "OJO": 43522,
+      "OSHODI/ISOLO": 36040,
+      "SOMOLU": 53052,
+      "SURULERE": 36734
+    },
+    "uniqueLgas": 20,
+    "uniqueWards": 245,
+    "referenceLgas": 20,
+    "unknownWards": [],
+    "lgaSpellingVariants": {},
+    "wardSpellingVariants": {}
+  },
+  "qualityFlags": {
+    "missing_middle_name": {
+      "rows": 83351,
+      "severity": "info",
+      "label": "No middle name"
+    },
+    "phone_extra_leading_zero": {
+      "rows": 15115,
+      "severity": "info",
+      "label": "Phone had extra leading zero"
+    },
+    "html_entities_decoded": {
+      "rows": 9825,
+      "severity": "info",
+      "label": "HTML entities decoded"
+    },
+    "invalid_phone": {
+      "rows": 9730,
+      "severity": "warning",
+      "label": "Invalid phone number"
+    },
+    "phone_missing_leading_zero": {
+      "rows": 358,
+      "severity": "info",
+      "label": "Phone missing leading zero"
+    },
+    "name_invalid_characters": {
+      "rows": 130,
+      "severity": "warning",
+      "label": "Unusual characters in name"
+    },
+    "whitespace_trimmed": {
+      "rows": 55,
+      "severity": "info",
+      "label": "Whitespace trimmed"
+    },
+    "id_ward_mismatch": {
+      "rows": 7,
+      "severity": "warning",
+      "label": "Member ID ward code ≠ ward"
+    },
+    "formula_cell": {
+      "rows": 2,
+      "severity": "warning",
+      "label": "Spreadsheet formula instead of value"
+    }
+  },
+  "quarantineReasons": {},
+  "durationSeconds": 142
+}

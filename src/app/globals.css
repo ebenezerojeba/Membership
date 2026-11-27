@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   APC Lagos identity: deep party green, warm paper white, charcoal ink,
+   neutral greys and a restrained signal red. */
+:root {
+  --paper: #fbfaf7;
+  --background: #fbfaf7;
+  --foreground: #15191c;
+  --card: #ffffff;
+  --card-foreground: #15191c;
+  --muted: #f1efe9;
+  --muted-foreground: #5d646b;
+  --border: #e3e0d8;
+  --input: #d9d5cb;
+  --ring: #0b6b3f;
+
+  --primary: #0b6b3f;          /* APC green */
+  --primary-foreground: #ffffff;
+  --primary-strong: #064a2b;
+  --primary-soft: #e6f2eb;
+  --accent: #14a058;           /* bright leaf green for data & highlights */
+  --accent-soft: #dff3e7;
+  --signal: #c8102e;           /* subtle red accent */
+  --signal-soft: #fbe9ec;
+  --warning: #b45309;
+  --warning-soft: #fdf1e2;
+  --info: #1f5f8b;
+  --info-soft: #e6f0f7;
+  --ink: #15191c;
+  --charcoal: #1d2327;
+
+  --chart-1: #0b6b3f;
+  --chart-2: #14a058;
+  --chart-3: #7cc59a;
+  --chart-4: #1d2327;
+  --chart-5: #c8102e;
+  --chart-6: #a3a9ae;
+
+  --radius: 0.75rem;
+  --shadow-card: 0 1px 0 rgba(21, 25, 28, 0.04), 0 1px 2px rgba(21, 25, 28, 0.06);
+  --shadow-raised: 0 1px 0 rgba(21, 25, 28, 0.04), 0 8px 24px -8px rgba(21, 25, 28, 0.16);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent-soft); color: var(--primary-strong); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* Subtle ruled-paper texture used behind hero sections */
+  .bg-civic-grid {
+    background-image:
+      linear-gradient(to right, rgba(11, 107, 63, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 107, 63, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-stripe-flag {
+    background: linear-gradient(90deg, var(--primary) 0 33.33%, #ffffff 33.33% 66.66%, var(--signal) 66.66% 100%);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted) 0, #e9e6de 50%, var(--muted) 100%);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+  }
+  .prose-civic p { margin: 0 0 1rem; line-height: 1.75; }
+  .prose-civic h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

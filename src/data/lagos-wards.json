@@ -1,0 +1,1025 @@
+{
+ "source": "Derived from the APC Lagos membership register (LGA/ward columns and ward codes embedded in member IDs). The 245 wards match the INEC registration areas for Lagos State. Ward names are kept exactly as recorded (HTML entities decoded).",
+ "lgas": {
+  "AGEGE": [
+   {
+    "code": "01",
+    "name": "ISALE/IDIMANGORO"
+   },
+   {
+    "code": "02",
+    "name": "ILORO/ONIPETESI"
+   },
+   {
+    "code": "03",
+    "name": "ONIWAYA/PAPA-UKU"
+   },
+   {
+    "code": "04",
+    "name": "AGBOTIKUYO/DOPEMU"
+   },
+   {
+    "code": "05",
+    "name": "OYEWOLE/PAPA ASHAFA"
+   },
+   {
+    "code": "06",
+    "name": "OKEKOTO"
+   },
+   {
+    "code": "07",
+    "name": "KEKE"
+   },
+   {
+    "code": "08",
+    "name": "DAROCHA"
+   },
+   {
+    "code": "09",
+    "name": "TABON TABON/OKO OBA"
+   },
+   {
+    "code": "10",
+    "name": "ORILE AGEGE/OKO OBA"
+   },
+   {
+    "code": "11",
+    "name": "ISALE ODO"
+   }
+  ],
+  "AJEROMI/IFELODUN": [
+   {
+    "code": "01",
+    "name": "AGO HAUSA"
+   },
+   {
+    "code": "02",
+    "name": "AWODI-ORA"
+   },
+   {
+    "code": "03",
+    "name": "WILMER"
+   },
+   {
+    "code": "04",
+    "name": "OLODI"
+   },
+   {
+    "code": "05",
+    "name": "TOLU"
+   },
+   {
+    "code": "06",
+    "name": "TEMIDIRE I"
+   },
+   {
+    "code": "07",
+    "name": "OJO ROAD"
+   },
+   {
+    "code": "08",
+    "name": "LAYENI"
+   },
+   {
+    "code": "09",
+    "name": "ALABA ORO"
+   },
+   {
+    "code": "10",
+    "name": "MOSAFEJO"
+   },
+   {
+    "code": "11",
+    "name": "TEMIDIRE II"
+   }
+  ],
+  "ALIMOSHO": [
+   {
+    "code": "01",
+    "name": "SHASHA/AKOWONJO"
+   },
+   {
+    "code": "02",
+    "name": "EGBEDA/ALIMOSHO"
+   },
+   {
+    "code": "03",
+    "name": "IDIMU/ISHERI OLOFIN"
+   },
+   {
+    "code": "04",
+    "name": "IKOTUN/IJEGUN"
+   },
+   {
+    "code": "05",
+    "name": "EGBE/AGODO"
+   },
+   {
+    "code": "06",
+    "name": "IGANDO/EGAN"
+   },
+   {
+    "code": "07",
+    "name": "IPAJA NORTH"
+   },
+   {
+    "code": "08",
+    "name": "IPAJA SOUTH"
+   },
+   {
+    "code": "09",
+    "name": "AYOBO/IJON VILLAGE (CAMP DAVID)"
+   },
+   {
+    "code": "10",
+    "name": "PLEASURE/OKE-ODO"
+   },
+   {
+    "code": "11",
+    "name": "ABULE-EGBA/ABORU/MEIRAN/ALAGBADO"
+   }
+  ],
+  "AMUWO-ODOFIN": [
+   {
+    "code": "01",
+    "name": "AMUWO-ODOFIN HOUSING ESTATE, MILE 2"
+   },
+   {
+    "code": "02",
+    "name": "FESTAC 1"
+   },
+   {
+    "code": "03",
+    "name": "FESTAC II"
+   },
+   {
+    "code": "04",
+    "name": "KIRIKIRI"
+   },
+   {
+    "code": "05",
+    "name": "AMUWO"
+   },
+   {
+    "code": "06",
+    "name": "IJEGUN"
+   },
+   {
+    "code": "07",
+    "name": "SATELLITE"
+   },
+   {
+    "code": "08",
+    "name": "IREDE"
+   },
+   {
+    "code": "09",
+    "name": "IBESHE"
+   },
+   {
+    "code": "10",
+    "name": "IGBOLOGUN"
+   },
+   {
+    "code": "11",
+    "name": "FESTAC III"
+   }
+  ],
+  "APAPA": [
+   {
+    "code": "01",
+    "name": "APAPA I (MARINE RD. & ENVIRONS)"
+   },
+   {
+    "code": "02",
+    "name": "APAPA II (LIVERPOOL RD. AND ENVIRONS)"
+   },
+   {
+    "code": "03",
+    "name": "APAPA III (CREEK RD. TINCAN/SNAKE ISLAND"
+   },
+   {
+    "code": "04",
+    "name": "APAPA IV (PELEWURA CRESCENT AND ENVIRONS)"
+   },
+   {
+    "code": "05",
+    "name": "IJORA-OLOYE"
+   },
+   {
+    "code": "06",
+    "name": "OLODAN ST. OLOJOWOU ST/ALH.DOGO OLATOKUNBO ST. IGANMU"
+   },
+   {
+    "code": "07",
+    "name": "GASKIYA & ENVIRONS"
+   },
+   {
+    "code": "08",
+    "name": "AFOLABI ALASIA STR. AND ENVIRONS"
+   },
+   {
+    "code": "09",
+    "name": "MALU ROAD AND ENVIRONS"
+   },
+   {
+    "code": "10",
+    "name": "SARI AND ENVIRONS"
+   }
+  ],
+  "BADAGRY": [
+   {
+    "code": "01",
+    "name": "POSUKOH"
+   },
+   {
+    "code": "02",
+    "name": "AWHANJIGOH"
+   },
+   {
+    "code": "03",
+    "name": "IBEREKO"
+   },
+   {
+    "code": "04",
+    "name": "APA"
+   },
+   {
+    "code": "05",
+    "name": "KETA-EAST"
+   },
+   {
+    "code": "06",
+    "name": "IWORO GBANKO"
+   },
+   {
+    "code": "07",
+    "name": "AJIDO"
+   },
+   {
+    "code": "08",
+    "name": "ILOGBO-ARAROMI"
+   },
+   {
+    "code": "09",
+    "name": "IKOGA"
+   },
+   {
+    "code": "10",
+    "name": "AJARA"
+   },
+   {
+    "code": "11",
+    "name": "IYA-AFIN"
+   }
+  ],
+  "EPE": [
+   {
+    "code": "01",
+    "name": "ETITA/EBODE"
+   },
+   {
+    "code": "02",
+    "name": "LAGBADE"
+   },
+   {
+    "code": "03",
+    "name": "POPO-OBA"
+   },
+   {
+    "code": "04",
+    "name": "OKE-BALOGUN"
+   },
+   {
+    "code": "05",
+    "name": "AJAGANABE"
+   },
+   {
+    "code": "06",
+    "name": "ISE/IGBOGUN"
+   },
+   {
+    "code": "07",
+    "name": "ORIBA/LADABA"
+   },
+   {
+    "code": "08",
+    "name": "ABOMITI"
+   },
+   {
+    "code": "09",
+    "name": "AGBOWA"
+   },
+   {
+    "code": "10",
+    "name": "AGBOWA IKOSI"
+   },
+   {
+    "code": "11",
+    "name": "AGO OWU"
+   },
+   {
+    "code": "12",
+    "name": "ORUGBO"
+   },
+   {
+    "code": "13",
+    "name": "ILARA"
+   },
+   {
+    "code": "14",
+    "name": "IBONWON"
+   },
+   {
+    "code": "15",
+    "name": "ODORAGUNSIN"
+   },
+   {
+    "code": "16",
+    "name": "POKA"
+   },
+   {
+    "code": "17",
+    "name": "ODOMOLA"
+   },
+   {
+    "code": "18",
+    "name": "EJIRIN"
+   },
+   {
+    "code": "19",
+    "name": "ITOIKIN"
+   }
+  ],
+  "ETI-OSA": [
+   {
+    "code": "01",
+    "name": "VICTORIA ISLAND I"
+   },
+   {
+    "code": "02",
+    "name": "VICTORIA ISLAND II"
+   },
+   {
+    "code": "03",
+    "name": "ILASAN HOUSING ESTATE"
+   },
+   {
+    "code": "04",
+    "name": "LEKKI/IKATE AND ENVIRONS"
+   },
+   {
+    "code": "05",
+    "name": "ILADO/ETI-OSA AND ENVIRONS"
+   },
+   {
+    "code": "06",
+    "name": "AJAH/SANGOTEDO"
+   },
+   {
+    "code": "07",
+    "name": "ADO/LANGBASA/BADORE"
+   },
+   {
+    "code": "08",
+    "name": "IKOYI I"
+   },
+   {
+    "code": "09",
+    "name": "IKOYI II"
+   },
+   {
+    "code": "10",
+    "name": "OBALENDE"
+   }
+  ],
+  "IBEJU/LEKKI": [
+   {
+    "code": "01",
+    "name": "IBEJU I"
+   },
+   {
+    "code": "02",
+    "name": "IBEJU II"
+   },
+   {
+    "code": "03",
+    "name": "ORIMEDU I"
+   },
+   {
+    "code": "04",
+    "name": "ORIMEDU II"
+   },
+   {
+    "code": "05",
+    "name": "ORIMEDU III"
+   },
+   {
+    "code": "06",
+    "name": "IWEREKUN I"
+   },
+   {
+    "code": "07",
+    "name": "IWEREKUN II"
+   },
+   {
+    "code": "08",
+    "name": "LEKKI I"
+   },
+   {
+    "code": "09",
+    "name": "LEKKI II"
+   },
+   {
+    "code": "10",
+    "name": "SIRIWON/IGBEKODO I"
+   },
+   {
+    "code": "11",
+    "name": "SIRIWON/IGBEKODO II"
+   }
+  ],
+  "IFAKO-IJAYE": [
+   {
+    "code": "01",
+    "name": "IJAYE"
+   },
+   {
+    "code": "02",
+    "name": "OLD IFAKO/KARAOLE"
+   },
+   {
+    "code": "03",
+    "name": "NEW IFAKO/OYEMEKUN"
+   },
+   {
+    "code": "04",
+    "name": "FAGBA/AKUTE ROAD"
+   },
+   {
+    "code": "05",
+    "name": "IJU ISAGA"
+   },
+   {
+    "code": "06",
+    "name": "IJU-OBAWOLE"
+   },
+   {
+    "code": "07",
+    "name": "PAMADA/ABULE-EGBA"
+   },
+   {
+    "code": "08",
+    "name": "IJAIYE/OJOKORO"
+   },
+   {
+    "code": "09",
+    "name": "IJAIYE/AGBADO/KOLLINGTON"
+   },
+   {
+    "code": "10",
+    "name": "ALAKUKO/KOLLINGTON"
+   },
+   {
+    "code": "11",
+    "name": "AJEGUNLE/AKINDE/ANIMASHAUN"
+   }
+  ],
+  "IKEJA": [
+   {
+    "code": "01",
+    "name": "ANIFOWOSHE/IKEJA"
+   },
+   {
+    "code": "02",
+    "name": "OJODU/AGIDINGBI/OMOLE"
+   },
+   {
+    "code": "03",
+    "name": "ALAUSA/OREGUN/OLUSOSUN"
+   },
+   {
+    "code": "04",
+    "name": "AIRPORT/ONIPETESI/ONILEKERE"
+   },
+   {
+    "code": "05",
+    "name": "IPODO/SERIKI ARO"
+   },
+   {
+    "code": "06",
+    "name": "ADEKUNLE VILL./ADENIYI JONES/OGBA"
+   },
+   {
+    "code": "07",
+    "name": "OKE-IRA/AGUDA"
+   },
+   {
+    "code": "08",
+    "name": "ONIGBONGBO/MILITARY CANTONMENT"
+   },
+   {
+    "code": "09",
+    "name": "GRA/POLICE BARRACKS"
+   },
+   {
+    "code": "10",
+    "name": "WASIMI/OPEBI/ALLEN"
+   }
+  ],
+  "IKORODU": [
+   {
+    "code": "01",
+    "name": "ISELE I"
+   },
+   {
+    "code": "02",
+    "name": "ISELE II"
+   },
+   {
+    "code": "03",
+    "name": "ISELE III"
+   },
+   {
+    "code": "04",
+    "name": "AGA/IJIMU"
+   },
+   {
+    "code": "05",
+    "name": "IPAKODO"
+   },
+   {
+    "code": "06",
+    "name": "IMOTA 1"
+   },
+   {
+    "code": "07",
+    "name": "IMOTA II"
+   },
+   {
+    "code": "08",
+    "name": "ISIU"
+   },
+   {
+    "code": "09",
+    "name": "IGBOGBO I"
+   },
+   {
+    "code": "10",
+    "name": "IGBOGBO II"
+   },
+   {
+    "code": "11",
+    "name": "BAIYEKU/ORETA"
+   },
+   {
+    "code": "12",
+    "name": "IBESHE"
+   },
+   {
+    "code": "13",
+    "name": "IJEDE J"
+   },
+   {
+    "code": "14",
+    "name": "IJEDE II"
+   },
+   {
+    "code": "15",
+    "name": "AGURA/IPONMI"
+   },
+   {
+    "code": "16",
+    "name": "ODOGUNYAN"
+   },
+   {
+    "code": "17",
+    "name": "ERIKORODU"
+   },
+   {
+    "code": "18",
+    "name": "AGBALA"
+   },
+   {
+    "code": "19",
+    "name": "OLORUNDA/IGBAGA"
+   }
+  ],
+  "KOSOFE": [
+   {
+    "code": "01",
+    "name": "OWORONSHOKI"
+   },
+   {
+    "code": "02",
+    "name": "IFAKO/SOLUYI"
+   },
+   {
+    "code": "03",
+    "name": "ANTHONY/AJAO ESTATE/MENDE/MARYLAND"
+   },
+   {
+    "code": "04",
+    "name": "OJOTA/OGUDU"
+   },
+   {
+    "code": "05",
+    "name": "KETU/ALAPERE/AGIDI/ORISIGUN/KOSOFE/AJELOGO/AKANIMODO"
+   },
+   {
+    "code": "06",
+    "name": "IKOSI KETU/MILE 12/AGILITI/MAIDAN"
+   },
+   {
+    "code": "07",
+    "name": "ISHERI-OLOWO-IRA/SHANGISHA/MAGODO PHASE I & II"
+   },
+   {
+    "code": "08",
+    "name": "AGBOYI I"
+   },
+   {
+    "code": "09",
+    "name": "AGBOYI II"
+   },
+   {
+    "code": "10",
+    "name": "OWODE ONIRIN/AJEGUNLE/ODO-OGUN"
+   }
+  ],
+  "LAGOS ISLAND": [
+   {
+    "code": "01",
+    "name": "OLOWOGBOWO/ELEGBATA"
+   },
+   {
+    "code": "02",
+    "name": "OLUWOLE"
+   },
+   {
+    "code": "03",
+    "name": "IDUMOTA/OKE"
+   },
+   {
+    "code": "04",
+    "name": "OJU-OTO"
+   },
+   {
+    "code": "05",
+    "name": "OKO-AWO"
+   },
+   {
+    "code": "06",
+    "name": "AGARAWU/OBADINA"
+   },
+   {
+    "code": "07",
+    "name": "IDUNTAFA"
+   },
+   {
+    "code": "08",
+    "name": "ILUPESI"
+   },
+   {
+    "code": "09",
+    "name": "ISALE-AGBEDE"
+   },
+   {
+    "code": "10",
+    "name": "OLOSUN"
+   },
+   {
+    "code": "11",
+    "name": "OLUSHI/KAKAWA"
+   },
+   {
+    "code": "12",
+    "name": "POPO-AGUDA"
+   },
+   {
+    "code": "13",
+    "name": "ANIKANTAMO"
+   },
+   {
+    "code": "14",
+    "name": "OKO-FAJI"
+   },
+   {
+    "code": "15",
+    "name": "EIYEKOLE"
+   },
+   {
+    "code": "16",
+    "name": "ONIKAN"
+   },
+   {
+    "code": "17",
+    "name": "SANDGROUSE"
+   },
+   {
+    "code": "18",
+    "name": "EPETEDO"
+   },
+   {
+    "code": "19",
+    "name": "LAFIAJI/EBUTE"
+   }
+  ],
+  "LAGOS MAINLAND": [
+   {
+    "code": "01",
+    "name": "OTTO/IDDO"
+   },
+   {
+    "code": "02",
+    "name": "EPETEDO"
+   },
+   {
+    "code": "03",
+    "name": "OLALEYE VILLAGE"
+   },
+   {
+    "code": "04",
+    "name": "MAROKO/EBUTE METTA"
+   },
+   {
+    "code": "05",
+    "name": "OYINGBO MARKET/EBUTE METTA"
+   },
+   {
+    "code": "06",
+    "name": "GLOVER/EBUTE METTA"
+   },
+   {
+    "code": "07",
+    "name": "OKO-BABA"
+   },
+   {
+    "code": "08",
+    "name": "OYADIRAN ESTATE/ABULE-OJA"
+   },
+   {
+    "code": "09",
+    "name": "ALAGOMEJI"
+   },
+   {
+    "code": "10",
+    "name": "IWAYA"
+   },
+   {
+    "code": "11",
+    "name": "YABA/IGBOBI"
+   }
+  ],
+  "MUSHIN": [
+   {
+    "code": "01",
+    "name": "ALAKARA"
+   },
+   {
+    "code": "02",
+    "name": "IDI-ORO/ODI-OLOWU"
+   },
+   {
+    "code": "03",
+    "name": "BABALOSA"
+   },
+   {
+    "code": "04",
+    "name": "OJUWOYE"
+   },
+   {
+    "code": "05",
+    "name": "ILUPEJU"
+   },
+   {
+    "code": "06",
+    "name": "OLATEJU"
+   },
+   {
+    "code": "07",
+    "name": "KAYODE/FADEYI"
+   },
+   {
+    "code": "08",
+    "name": "MUSHIN/ATEWOLARA"
+   },
+   {
+    "code": "09",
+    "name": "PAPA-AJAO"
+   },
+   {
+    "code": "10",
+    "name": "ILASAMAJA"
+   },
+   {
+    "code": "11",
+    "name": "BABALOSA/IDI-ARABA"
+   },
+   {
+    "code": "12",
+    "name": "IDI-ARABA"
+   },
+   {
+    "code": "13",
+    "name": "ITIRE"
+   },
+   {
+    "code": "14",
+    "name": "ILUPEJU INDUSTRIAL ESTATE"
+   }
+  ],
+  "OJO": [
+   {
+    "code": "01",
+    "name": "OJO TOWN"
+   },
+   {
+    "code": "02",
+    "name": "OKOKOMAIKO"
+   },
+   {
+    "code": "03",
+    "name": "AJANGBADI"
+   },
+   {
+    "code": "04",
+    "name": "IJANIKIN"
+   },
+   {
+    "code": "05",
+    "name": "IBA"
+   },
+   {
+    "code": "06",
+    "name": "ILOGBO"
+   },
+   {
+    "code": "07",
+    "name": "IREWE"
+   },
+   {
+    "code": "08",
+    "name": "TAFI"
+   },
+   {
+    "code": "09",
+    "name": "ETEGBIN"
+   },
+   {
+    "code": "10",
+    "name": "IDOLUWO"
+   },
+   {
+    "code": "11",
+    "name": "SABO"
+   }
+  ],
+  "OSHODI/ISOLO": [
+   {
+    "code": "01",
+    "name": "OSHODI/BOLADE"
+   },
+   {
+    "code": "02",
+    "name": "ORILE-OSHODI"
+   },
+   {
+    "code": "03",
+    "name": "ISOLO"
+   },
+   {
+    "code": "04",
+    "name": "AJAO ESTATE"
+   },
+   {
+    "code": "05",
+    "name": "ILASAMAJA"
+   },
+   {
+    "code": "06",
+    "name": "MAFOLUKU"
+   },
+   {
+    "code": "07",
+    "name": "SOGUNLE"
+   },
+   {
+    "code": "08",
+    "name": "SOGUNLE/ALASIA"
+   },
+   {
+    "code": "09",
+    "name": "OKOTA"
+   },
+   {
+    "code": "10",
+    "name": "ISHAGATEDO"
+   },
+   {
+    "code": "11",
+    "name": "OKE-AFA/EJIGBO"
+   }
+  ],
+  "SOMOLU": [
+   {
+    "code": "01",
+    "name": "ONIPANU"
+   },
+   {
+    "code": "02",
+    "name": "PALMGROVE/IJEBUTEDO"
+   },
+   {
+    "code": "03",
+    "name": "ALADE"
+   },
+   {
+    "code": "04",
+    "name": "BAJULAIYE"
+   },
+   {
+    "code": "05",
+    "name": "MAFOWOKU/PEDRO"
+   },
+   {
+    "code": "06",
+    "name": "LAD-LAK/BARIGA"
+   },
+   {
+    "code": "07",
+    "name": "ILAJE/AKOKA"
+   },
+   {
+    "code": "08",
+    "name": "IGBOBI/FADEYI"
+   },
+   {
+    "code": "09",
+    "name": "FOLA AGORO/BAJULAIYE/IGBARI-AKOKA"
+   },
+   {
+    "code": "10",
+    "name": "GBAGADA PHASE I OBANIKORO/PEDRO"
+   },
+   {
+    "code": "11",
+    "name": "GBAGADA PHASE II /BARIGA/APELEHIN"
+   },
+   {
+    "code": "12",
+    "name": "ABULE-OKUTA/ILAJE/BARIGA"
+   }
+  ],
+  "SURULERE": [
+   {
+    "code": "01",
+    "name": "ORILE"
+   },
+   {
+    "code": "02",
+    "name": "AGUDA"
+   },
+   {
+    "code": "03",
+    "name": "IJESHATEDO"
+   },
+   {
+    "code": "04",
+    "name": "AKINHANMI/COLE"
+   },
+   {
+    "code": "05",
+    "name": "YABA/OJUELEGBA"
+   },
+   {
+    "code": "06",
+    "name": "IGBAJA/STADIUM"
+   },
+   {
+    "code": "07",
+    "name": "SHITTA/OGUNLANA DRIVE"
+   },
+   {
+    "code": "08",
+    "name": "ADENIRAN/OGUNSANYA"
+   },
+   {
+    "code": "09",
+    "name": "IPONRI HOUSING ESTATE/ERIC MOORE"
+   },
+   {
+    "code": "10",
+    "name": "COKER"
+   },
+   {
+    "code": "11",
+    "name": "ITIRE"
+   },
+   {
+    "code": "12",
+    "name": "IKATE"
+   }
+  ]
+ }
+}
