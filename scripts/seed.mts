@@ -6,7 +6,7 @@
  *   npm run db:seed
  */
 import { loadEnv, shutdown } from "./_bootstrap";
-loadEnv();
+await loadEnv();
 
 const { connectDB } = await import("@/lib/db/connect");
 const { seedReferenceData } = await import("@/lib/services/seed");

@@ -16,7 +16,7 @@ export default async function NewImportPage() {
       <PageHeader eyebrow="Data" title="Data Import" description="Add or update membership records from a CSV or Excel file. Files are validated in full before anything is written." />
       <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
         <div>
-          <Uploader maxMb={env().IMPORT_UPLOAD_MAX_MB} />
+          <Uploader maxMb={env().IMPORT_UPLOAD_MAX_MB} maxXlsxMb={Math.min(env().IMPORT_XLSX_MAX_MB, env().IMPORT_UPLOAD_MAX_MB)} />
         </div>
         <div className="space-y-4">
           <Card className="p-5">

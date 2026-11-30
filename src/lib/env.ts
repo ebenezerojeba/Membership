@@ -7,6 +7,8 @@ const schema = z.object({
   SESSION_IDLE_MINUTES: z.coerce.number().int().positive().default(60),
   SESSION_MAX_HOURS: z.coerce.number().int().positive().default(12),
   IMPORT_UPLOAD_MAX_MB: z.coerce.number().int().positive().default(200),
+  // Excel unpacks to many times its size on the server's small temporary disk, so it has its own limit
+  IMPORT_XLSX_MAX_MB: z.coerce.number().int().positive().default(10),
   EXPORT_MAX_ROWS: z.coerce.number().int().positive().default(250000),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 });

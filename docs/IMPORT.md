@@ -42,7 +42,7 @@ Measured locally: 900,499 rows in about 15 minutes end to end. Throughput on Atl
 
 Admin → **Data Import** (permission `imports.create`):
 
-1. **Select** a `.csv` or `.xlsx` file, up to `IMPORT_UPLOAD_MAX_MB` (default 200 MB). It is uploaded in 4 MB parts.
+1. **Select** a `.csv` or `.xlsx` file, up to `IMPORT_UPLOAD_MAX_MB` for CSV (default 200 MB) or `IMPORT_XLSX_MAX_MB` for Excel (default 10 MB, because workbooks unpack on the server's temporary disk). It is uploaded in 4 MB parts.
 2. **Map columns.** Headers are matched automatically; adjust them if your file uses different names. Only `member_id` is required.
 3. **Preview.** The first rows are shown after normalisation, with any issues.
 4. **Validate.** Every row is checked in resumable 20-second batches. You can leave the page and resume from Import History.

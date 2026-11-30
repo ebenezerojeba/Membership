@@ -33,9 +33,10 @@ export async function createUploadJob(user: CurrentUser, input: { fileName: stri
   const size = Number(input.size);
   const type = detectFileType(fileName);
   if (!type) throw new HttpError(400, "Only .csv and .xlsx files can be imported.");
-  const maxBytes = env().IMPORT_UPLOAD_MAX_MB * 1024 * 1024;
+  const maxMb = type === "xlsx" ? Math.min(env().IMPORT_XLSX_MAX_MB, env().IMPORT_UPLOAD_MAX_MB) : env().IMPORT_UPLOAD_MAX_MB;
+  const maxBytes = maxMb * 1024 * 1024;
   if (!Number.isFinite(size) || size <= 0) throw new HttpError(400, "The file is empty.");
-  if (size > maxBytes) throw new HttpError(413, `Files larger than ${env().IMPORT_UPLOAD_MAX_MB} MB must be imported with the server-side import script (see docs/IMPORT.md).`);
+  if (size > maxBytes) throw new HttpError(413, `${type === "xlsx" ? "Excel files" : "Files"} larger than ${maxMb} MB must be imported with the server-side import script (see docs/IMPORT.md).`);
   await connectDB();
   const job = await ImportJob.create({
     fileName,

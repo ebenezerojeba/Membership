@@ -21,7 +21,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import readline from "node:readline/promises";
 import { loadEnv, arg, flag, shutdown, fmt } from "./_bootstrap";
-loadEnv();
+await loadEnv();
 
 const { connectDB } = await import("@/lib/db/connect");
 const { ImportJob, ImportRowError, AuditLog } = await import("@/lib/models");

@@ -6,7 +6,7 @@
  *   npm run admin:create -- --email you@example.org --reset
  */
 import { loadEnv, arg, flag, shutdown } from "./_bootstrap";
-loadEnv();
+await loadEnv();
 
 const { connectDB } = await import("@/lib/db/connect");
 const { AdminUser, AuditLog } = await import("@/lib/models");

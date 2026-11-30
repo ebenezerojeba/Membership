@@ -129,7 +129,7 @@ administrator reviews summary ── confirms + chooses policy ──►
   * `update_source`: imported fields are refreshed, except fields an administrator has corrected.
 * **Two entry points, one engine.**
   * `npm run data:import` handles the initial 900k-row register and any large file, from a controlled machine.
-  * The web Data Import page handles files up to `IMPORT_UPLOAD_MAX_MB`, uploaded in 4 MB parts.
+  * The web Data Import page handles files up to `IMPORT_UPLOAD_MAX_MB` (Excel: `IMPORT_XLSX_MAX_MB`), uploaded in 4 MB parts.
 
 ## Search strategy
 

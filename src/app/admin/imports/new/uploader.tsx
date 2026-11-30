@@ -29,7 +29,7 @@ export function Stepper({ current }: { current: number }) {
   );
 }
 
-export function Uploader({ maxMb }: { maxMb: number }) {
+export function Uploader({ maxMb, maxXlsxMb }: { maxMb: number; maxXlsxMb: number }) {
   const [file, setFile] = useState<File | null>(null);
   const [drag, setDrag] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
@@ -44,7 +44,8 @@ export function Uploader({ maxMb }: { maxMb: number }) {
     if (!f) return;
     const ext = f.name.toLowerCase().split(".").pop();
     if (ext !== "csv" && ext !== "xlsx") return setError("Choose a .csv or .xlsx file.");
-    if (f.size > maxMb * 1048576) return setError(`This file is ${formatBytes(f.size)}. Files above ${maxMb} MB must be imported with the server-side script (npm run data:import).`);
+    const limit = ext === "xlsx" ? maxXlsxMb : maxMb;
+    if (f.size > limit * 1048576) return setError(`This file is ${formatBytes(f.size)}. ${ext === "xlsx" ? "Excel files" : "Files"} above ${limit} MB must be imported with the server-side script (npm run data:import).`);
     if (f.size === 0) return setError("The file is empty.");
     setFile(f);
   };
@@ -126,7 +127,7 @@ export function Uploader({ maxMb }: { maxMb: number }) {
             <UploadCloud className="size-7" />
           </span>
           <p className="mt-4 font-semibold">Drop a CSV or Excel (.xlsx) file here, or click to browse</p>
-          <p className="mt-1 text-sm text-muted-foreground">Up to {maxMb} MB. The first row must contain column headers.</p>
+          <p className="mt-1 text-sm text-muted-foreground">CSV up to {maxMb} MB, Excel up to {maxXlsxMb} MB. The first row must contain column headers.</p>
         </div>
 
         {file && (

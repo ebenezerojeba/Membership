@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { loadEnv, arg, fmt } from "./_bootstrap";
-loadEnv();
+await loadEnv();
 
 const { streamRows, detectFileType } = await import("@/lib/import/readers");
 const { normalizeRow, suggestMapping, applyMapping, MEMBER_FIELDS, QUALITY_FLAG_LABELS, QUALITY_FLAGS, normalizePhone } = await import("@/lib/import/normalize");

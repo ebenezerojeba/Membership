@@ -1,6 +1,6 @@
 /** Recomputes duplicate flags and the analytics snapshot.  npm run stats:refresh */
 import { loadEnv, shutdown } from "./_bootstrap";
-loadEnv();
+await loadEnv();
 const { connectDB } = await import("@/lib/db/connect");
 const { refreshStatsSnapshot, scanDuplicates } = await import("@/lib/analytics/compute");
 await connectDB();

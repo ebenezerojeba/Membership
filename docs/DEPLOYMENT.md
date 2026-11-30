@@ -19,6 +19,7 @@
 | `SESSION_MAX_HOURS` | `12` |
 | `NEXT_PUBLIC_SITE_URL` | `https://<your-domain>` |
 | `IMPORT_UPLOAD_MAX_MB` | `200` |
+| `IMPORT_XLSX_MAX_MB` | `10` (default) |
 | `EXPORT_MAX_ROWS` | `250000` |
 
 Secrets never appear in client code. `src/lib/env.ts` validates them at runtime, and they are only read on the server.

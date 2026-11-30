@@ -4,7 +4,7 @@ import dns from "node:dns";
 import mongoose from "mongoose";
 
 /** Loads .env.local / .env for CLI scripts (Next.js does this for the app). */
-export function loadEnv() {
+export async function loadEnv() {
   for (const f of [".env.local", ".env"]) {
     const p = path.resolve(process.cwd(), f);
     if (fs.existsSync(p)) {
@@ -15,10 +15,35 @@ export function loadEnv() {
       }
     }
   }
-  // Node's resolver can fail on Atlas SRV lookups behind some home/ISP routers on Windows
-  // (querySrv EBADRESP). CLI scripts use public resolvers; override with SCRIPT_DNS_SERVERS.
-  const servers = (process.env.SCRIPT_DNS_SERVERS ?? "1.1.1.1,8.8.8.8").split(",").map((x) => x.trim()).filter(Boolean);
-  if (servers.length && process.env.SCRIPT_DNS_SERVERS !== "system") dns.setServers(servers);
+  await pickDns();
+}
+
+/**
+ * Node's resolver fails on Atlas SRV lookups on some networks, and which public
+ * resolver is reachable varies. Use the first one that answers both lookups the
+ * MongoDB driver makes. SCRIPT_DNS_SERVERS (comma-separated) is tried first.
+ */
+async function pickDns() {
+  const host = process.env.MONGODB_URI?.match(/^mongodb\+srv:\/\/(?:[^@/]*@)?([^/?]+)/)?.[1];
+  if (!host) return;
+  const custom = process.env.SCRIPT_DNS_SERVERS;
+  const original = dns.getServers();
+  const candidates = [...(custom && custom !== "system" ? [custom.split(",").map((x) => x.trim()).filter(Boolean)] : []), original, ["9.9.9.9"], ["1.1.1.1"], ["8.8.8.8"]];
+  for (const servers of candidates) {
+    try {
+      const r = new dns.promises.Resolver({ timeout: 4000, tries: 1 });
+      r.setServers(servers);
+      await r.resolveSrv(`_mongodb._tcp.${host}`);
+      await r.resolveTxt(host).catch((e: NodeJS.ErrnoException) => {
+        if (e.code !== "ENODATA" && e.code !== "ENOTFOUND") throw e;
+      });
+      dns.setServers(servers);
+      return;
+    } catch {
+      /* try the next resolver */
+    }
+  }
+  console.error("Could not look up the Atlas address with any DNS server. Check your internet connection or set SCRIPT_DNS_SERVERS.");
 }
 
 export function arg(name: string): string | undefined {

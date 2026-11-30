@@ -102,7 +102,7 @@ export default async function SettingsPage() {
                 ["Maximum session length", `${e.SESSION_MAX_HOURS} hours`],
                 ["Account lock", "5 failed attempts → 15 minutes"],
                 ["Export limit", `${formatNumber(e.EXPORT_MAX_ROWS)} rows per export`],
-                ["Web upload limit", `${e.IMPORT_UPLOAD_MAX_MB} MB per file`],
+                ["Web upload limit", `CSV ${e.IMPORT_UPLOAD_MAX_MB} MB · Excel ${Math.min(e.IMPORT_XLSX_MAX_MB, e.IMPORT_UPLOAD_MAX_MB)} MB`],
                 ["Password policy", "12+ chars, mixed case, number, symbol"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4">

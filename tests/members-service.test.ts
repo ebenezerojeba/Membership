@@ -113,3 +113,13 @@ describe("updateMember", () => {
     expect(after!.quality.severity).toBe("warning");
   });
 });
+
+describe("upload limits", () => {
+  it("rejects large Excel files but accepts CSV files of the same size", async () => {
+    const { createUploadJob } = await import("@/lib/services/imports");
+    const size = 57 * 1024 * 1024; // the size of the full register workbook
+    await expect(createUploadJob(admin, { fileName: "register.xlsx", size })).rejects.toThrow(/Excel files larger than 10 MB/);
+    expect((await createUploadJob(admin, { fileName: "small.xlsx", size: 1024 })).totalChunks).toBe(1);
+    expect((await createUploadJob(admin, { fileName: "register.csv", size })).totalChunks).toBe(15);
+  });
+});
