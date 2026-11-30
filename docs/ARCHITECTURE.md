@@ -76,7 +76,7 @@ docs/                    this documentation
 | `importrowerrors` | Quarantined rows, preserved verbatim for review | `jobId+row` (unique), `status` |
 | `importuploadchunks` | Browser uploads in ≤4 MB parts (deleted when the job ends) | `jobId+index` (unique) |
 | `importhistories` | Immutable outcome record of every finished import | `finishedAt` |
-| `auditlogs` | Append-only activity log | `at`, `actorId+at`, `action+at`, `targetType+targetId+at` |
+| `auditlogs` | Activity log (the app only adds entries; the database does not enforce this) | `at`, `actorId+at`, `action+at`, `targetType+targetId+at` |
 | `geographicreferences` | State, 20 LGAs, 245 wards, 37 LCDAs with verification status | `type+parentLga+slug` (unique) |
 | `statssnapshots` | Pre-computed analytics with `computedAt` | `key` |
 | `newsposts`, `leaders`, `sitesettings` | Public content managed in the portal | |

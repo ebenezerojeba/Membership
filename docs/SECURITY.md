@@ -16,7 +16,7 @@ The register holds personal data of about 900,000 people: names, phone numbers, 
 | Input validation | zod schemas on every action and route; regex input escaped; no user-supplied query operators; uploads restricted to `.csv`/`.xlsx` and size-checked |
 | CSRF | Server actions verify Origin (built into Next.js); route handlers reject cross-origin state-changing requests |
 | Headers | CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and a permissions policy; `/admin` is `no-store` and `noindex` |
-| Audit | Append-only log of sign-ins (including failures and lockouts), member record views, corrections (with masked phone diffs), exports, report downloads, imports, quality actions, user and role changes, settings and content changes, and access-denied events |
+| Audit | Directory searches and list browsing are **not** logged, and append-only is app behaviour, not enforced by the database. Log of sign-ins (including failures and lockouts), member record views, corrections (with masked phone diffs), exports, report downloads, imports, quality actions, user and role changes, settings and content changes, and access-denied events |
 | Data integrity | Imports never overwrite administrator corrections; every correction keeps the previous value, who made it, when and why; nothing is deleted automatically |
 | Secrets | Server-only environment variables validated at start-up; `.env*`, spreadsheets and CSVs are git-ignored |
 

@@ -52,7 +52,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   };
   return (
     <div className="animate-fade-up">
-      <PageHeader eyebrow="Administration" title="Audit Logs" description="An append-only record of sign-ins, record views, corrections, exports, imports and administrative changes." />
+      <PageHeader eyebrow="Administration" title="Audit Logs" description="Sign-ins, individual record views, corrections, exports, imports and administrative changes. Searches and list browsing are not logged. Entries cannot be edited or deleted in the portal." />
       <Card className="mb-4 p-4">
         <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <NativeSelect name="category" defaultValue={sp.category ?? ""} aria-label="Category">

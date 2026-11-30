@@ -16,11 +16,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="relative mt-auto max-w-md">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-soft">Restricted system</p>
           <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05]">Membership Intelligence &amp; Management System</h1>
-          <p className="mt-5 leading-relaxed text-white/70">Authorised administrators only. Access to membership records is logged and governed by the Nigeria Data Protection Act 2023.</p>
+          <p className="mt-5 leading-relaxed text-white/70">Authorised administrators only. Opening a member&apos;s record is logged, and use of the register is governed by the Nigeria Data Protection Act 2023.</p>
           <ul className="mt-10 space-y-4 text-sm text-white/80">
             <li className="flex items-center gap-3"><Lock className="size-4 text-accent" /> Encrypted, server-validated sessions</li>
             <li className="flex items-center gap-3"><ShieldCheck className="size-4 text-accent" /> Role-based permissions on every request</li>
-            <li className="flex items-center gap-3"><FileClock className="size-4 text-accent" /> Every sign-in, view and change is audited</li>
+            <li className="flex items-center gap-3"><FileClock className="size-4 text-accent" /> Sign-ins, record views, edits and exports are logged</li>
           </ul>
         </div>
         <div className="bg-stripe-flag absolute inset-x-0 bottom-0 h-1" />

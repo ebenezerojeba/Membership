@@ -130,7 +130,7 @@
     background-size: 44px 44px;
   }
   .bg-stripe-flag {
-    background: linear-gradient(90deg, var(--primary) 0 33.33%, #ffffff 33.33% 66.66%, var(--signal) 66.66% 100%);
+    background: linear-gradient(90deg, #39a453 0 25%, #ffffff 25% 50%, #5cc3e7 50% 75%, #e52b33 75% 100%);
   }
   .skeleton {
     background: linear-gradient(90deg, var(--muted) 0, #e9e6de 50%, var(--muted) 100%);
