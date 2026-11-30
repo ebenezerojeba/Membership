@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "compat:azure": "vitest run --config vitest.compat.config.mts",
     "db:local": "tsx scripts/dev-mongo.mts",
     "db:seed": "tsx scripts/seed.mts",
     "admin:create": "tsx scripts/create-admin.mts",
