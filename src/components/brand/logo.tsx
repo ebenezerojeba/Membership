@@ -1,19 +1,10 @@
+import Image from "next/image";
+import logo from "../../../public/brand/apc-logo.png";
 import { cn } from "@/lib/utils";
 
-/**
- * Neutral placeholder emblem in the party colours. Replace with the official
- * APC Lagos logo files supplied by the secretariat (see docs/DEPLOYMENT.md).
- */
+/** Official party emblem. To use a sharper file, replace public/brand/apc-logo.png. */
 export function Emblem({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={cn("size-9", className)} aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#0b6b3f" />
-      <path d="M8 27.5h24" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M8 32h24" stroke="#c8102e" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M20 7.5 30 23H10z" fill="#fff" />
-      <path d="M20 13.2 25.6 21.6h-11.2z" fill="#14a058" />
-    </svg>
-  );
+  return <Image src={logo} alt="" unoptimized loading="eager" className={cn("size-10 shrink-0 rounded-md bg-white object-contain", className)} />;
 }
 
 export function Logo({ className, inverse = false, compact = false }: { className?: string; inverse?: boolean; compact?: boolean }) {

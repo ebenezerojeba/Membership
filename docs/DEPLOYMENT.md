@@ -54,7 +54,7 @@ npm run data:import -- --file "APC Members Register.xlsx"                  # see
 - [ ] LCDA reference list verified (Admin → Geographic Explorer → LCDA reference data)
 - [ ] Contact details, mission, vision and leadership entered and verified (Settings, News & Content)
 - [ ] Public statistics visibility reviewed (Settings → Public statistics)
-- [ ] The official APC Lagos logo replaces the placeholder emblem in `src/components/brand/logo.tsx`
+- [ ] The secretariat has approved use of the party logo (`public/brand/apc-logo.png`, 300×270) or supplied a sharper file
 - [ ] Error monitoring connected (below)
 - [ ] The local `.env.local` with production credentials deleted from the import machine
 
