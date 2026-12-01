@@ -4,12 +4,14 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Info, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Card, Field, Input } from "@/components/ui/primitives";
+import { TurnstileWidget } from "./turnstile-widget";
 import { checkAction, type CheckState } from "./actions";
 
-export function CheckForm({ token, notice }: { token: string; notice: string }) {
+export function CheckForm({ token, notice, siteKey }: { token: string; notice: string; siteKey: string | null }) {
   const [state, action, pending] = useActionState<CheckState, FormData>(checkAction, { token, attempt: 0 });
   // controlled, because React clears uncontrolled fields after a form action
   const [v, setV] = useState({ firstName: "", lastName: "", phone: "", consent: false });
+  const [verified, setVerified] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const r = state.result;
   const err = r?.kind === "invalid" ? r.fieldErrors : {};
@@ -54,12 +56,13 @@ export function CheckForm({ token, notice }: { token: string; notice: string }) 
             <span>We couldn&apos;t confirm a record with those details. This doesn&apos;t necessarily mean you are not a member: your name or phone number may be recorded differently. Please contact your ward secretariat.</span>
           </Alert>
         )}
-        {r && ["limited", "expired", "off", "error", "invalid"].includes(r.kind) && (
+        {r && ["limited", "expired", "off", "error", "invalid", "unverified"].includes(r.kind) && (
           <Alert variant={r.kind === "expired" ? "info" : "danger"} className="mb-6">
             <AlertCircle />
             <span>
               {r.kind === "limited" && "Too many checks have been made. Please try again in an hour."}
               {r.kind === "expired" && "The form needed refreshing. Your details are still here: please press the button again."}
+              {r.kind === "unverified" && "We could not complete the security check. Your details are still here: please wait for it to finish, then try again."}
               {r.kind === "off" && "Membership checking is not available at the moment."}
               {r.kind === "error" && "Something went wrong. Please try again in a few minutes."}
               {r.kind === "invalid" && "Please correct the highlighted fields."}
@@ -99,7 +102,8 @@ export function CheckForm({ token, notice }: { token: string; notice: string }) 
             </label>
             {err.consent && <p className="mt-1.5 text-xs font-medium text-signal">{err.consent}</p>}
           </div>
-          <Button type="submit" size="lg" className="w-full" disabled={pending}>
+          {siteKey && <TurnstileWidget key={state.attempt} siteKey={siteKey} onReady={setVerified} />}
+          <Button type="submit" size="lg" className="w-full" disabled={pending || (!!siteKey && !verified)}>
             {pending ? <Loader2 className="animate-spin" /> : <Search />}
             {pending ? "Checking…" : "Check my membership"}
           </Button>

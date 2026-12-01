@@ -1,5 +1,5 @@
 /** Public membership check, against an in-memory MongoDB with made-up records. */
-import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 
@@ -132,5 +132,21 @@ it("answers no faster than the floor, match or not", async () => {
     const t0 = Date.now();
     await svc.checkMembership(form(o), ip());
     expect(Date.now() - t0).toBeGreaterThanOrEqual(690);
+  }
+});
+
+it("with Turnstile on, refuses failed answers without using up the phone's limit", async () => {
+  vi.stubEnv("TURNSTILE_SITE_KEY", "site");
+  vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
+  let pass = false;
+  vi.stubGlobal("fetch", async () => Response.json({ success: pass }));
+  try {
+    for (let i = 0; i < svc.CHECK_LIMITS.perPhone + 2; i++) expect(await svc.checkMembership(form({ "cf-turnstile-response": "a" }), ip())).toEqual({ kind: "unverified" });
+    expect(await svc.checkMembership(form(), ip())).toEqual({ kind: "unverified" });
+    pass = true;
+    expect((await svc.checkMembership(form({ "cf-turnstile-response": "a" }), ip())).kind).toBe("match");
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   }
 });

@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { Member, MembershipCheckStat, SiteSettings } from "@/lib/models";
 import { normalizePhone, personKey } from "@/lib/import/normalize";
 import { rateLimit } from "@/lib/security/rate-limit";
+import { turnstilePassed } from "@/lib/security/turnstile";
 import { titleCase } from "@/lib/geo/reference";
 
 /**
@@ -20,6 +21,7 @@ export type CheckResult =
   | { kind: "none" }
   | { kind: "limited" }
   | { kind: "expired" }
+  | { kind: "unverified" }
   | { kind: "off" }
   | { kind: "invalid"; fieldErrors: Record<string, string> };
 
@@ -92,6 +94,11 @@ async function run(raw: Record<string, unknown>, ip: string): Promise<CheckResul
     return { kind: "none" };
   }
   if (!(await tokenOk(String(raw.token ?? "").slice(0, 200), Date.now()))) return { kind: "expired" };
+  // before the shared limits, so robots cannot use them up for real people
+  if (!(await turnstilePassed(raw["cf-turnstile-response"]))) {
+    await count("blocked");
+    return { kind: "unverified" };
+  }
   if (!(await rateLimit(`check-phone:${hmac(`phone:${phone}`)}`, CHECK_LIMITS.perPhone, w)).ok || !(await rateLimit("check-all", CHECK_LIMITS.everyone, w)).ok) {
     await count("blocked");
     return { kind: "limited" };
