@@ -32,6 +32,22 @@ export async function saveSiteSettingsAction(input: unknown): Promise<ActionResu
   });
 }
 
+const CheckSchema = z.object({ enabled: z.boolean(), notice: z.string().trim().max(2000) });
+
+export async function saveMembershipCheckAction(input: unknown): Promise<ActionResult> {
+  return wrap(async () => {
+    const user = await actionUser("settings.manage");
+    const p = CheckSchema.safeParse(input);
+    if (!p.success) return { ok: false, error: "Invalid settings" };
+    if (p.data.enabled && p.data.notice.length < 80) return { ok: false, error: "Add the approved privacy notice before turning the page on." };
+    await connectDB();
+    await SiteSettings.updateOne({ key: "site" }, { $set: { membershipCheck: p.data, updatedBy: new Types.ObjectId(user.id) } }, { upsert: true });
+    await audit(user, { action: "settings.membership_check", summary: `Public membership check turned ${p.data.enabled ? "ON" : "off"}`, metadata: p.data });
+    revalidatePath("/", "layout");
+    return { ok: true, message: p.data.enabled ? "The public membership check is on" : "Saved. The public membership check is off" };
+  });
+}
+
 export async function revokeSessionAction(sessionId: string): Promise<ActionResult> {
   return wrap(async () => {
     const user = await actionUser();

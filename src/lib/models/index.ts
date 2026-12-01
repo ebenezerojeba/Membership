@@ -12,3 +12,4 @@ export { GeographicReference, type GeographicReferenceDoc } from "./GeographicRe
 export { StatsSnapshot } from "./StatsSnapshot";
 export { NewsPost, Leader, SiteSettings, type NewsPostDoc, type LeaderDoc, type SiteSettingsDoc } from "./Content";
 export { ImportUploadChunk } from "./ImportUploadChunk";
+export { MembershipCheckStat } from "./MembershipCheckStat";

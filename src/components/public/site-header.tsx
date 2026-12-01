@@ -18,7 +18,8 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ showCheck = false }: { showCheck?: boolean }) {
+  const nav = showCheck ? [...NAV, { href: "/check", label: "Check membership" }] : NAV;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -29,8 +30,8 @@ export function SiteHeader() {
         <Link href="/" aria-label="APC Lagos — home">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {NAV.map((n) => (
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
@@ -49,7 +50,7 @@ export function SiteHeader() {
               Admin portal <ArrowUpRight />
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu className="size-5" />
           </Button>
         </div>
@@ -59,7 +60,7 @@ export function SiteHeader() {
           <Logo />
         </div>
         <nav className="flex flex-col p-3" aria-label="Mobile">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={cn("rounded-lg px-3 py-3 text-base font-medium", active(n.href) ? "bg-primary-soft text-primary-strong" : "text-foreground hover:bg-muted")}>
               {n.label}
             </Link>

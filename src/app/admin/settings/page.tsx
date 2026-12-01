@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { ActionButton } from "@/components/admin/action-button";
 import { revokeSessionAction } from "./actions";
 import { SiteSettingsForm } from "./site-settings-form";
+import { MembershipCheckForm } from "./membership-check-form";
+import { checkTotals, getCheckSettings } from "@/lib/services/membership-check";
 import { formatDateTime, formatNumber } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -27,9 +29,11 @@ export default async function SettingsPage() {
   const user = await requireUser();
   await connectDB();
   const canSite = user.permissions.includes("settings.manage");
-  const [sessions, site] = await Promise.all([
+  const [sessions, site, check, totals] = await Promise.all([
     Session.find({ userId: user.id, revokedAt: { $exists: false }, expiresAt: { $gt: new Date() } }).sort({ lastSeenAt: -1 }).limit(20).lean(),
     canSite ? getSiteSettings() : null,
+    canSite ? getCheckSettings() : null,
+    canSite ? checkTotals() : null,
   ]);
   const e = env();
   return (
@@ -113,7 +117,7 @@ export default async function SettingsPage() {
             </CardContent>
           </Card>
         </div>
-        <div>{site ? <SiteSettingsForm initial={site} /> : <Card className="p-6 text-sm text-muted-foreground">Public website settings can be changed by Super Admins.</Card>}</div>
+        <div>{check && totals && <MembershipCheckForm initial={check} totals={totals} />}{site ? <SiteSettingsForm initial={site} /> : <Card className="p-6 text-sm text-muted-foreground">Public website settings can be changed by Super Admins.</Card>}</div>
       </div>
     </div>
   );
