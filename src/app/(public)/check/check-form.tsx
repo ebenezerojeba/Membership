@@ -40,6 +40,9 @@ export function CheckForm({ token, notice }: { token: string; notice: string }) 
                 </>
               )}
             </dl>
+            <p className="mt-4 text-sm leading-relaxed">
+              This confirms only that you are on the register. It does not show whether your dues are paid. Under Article 9.3 of the party constitution, only fully registered and financially up-to-date members may vote or be voted for.
+            </p>
             <button type="button" className="mt-4 text-sm font-semibold underline underline-offset-4" onClick={() => window.location.assign("/check")}>
               Clear this result
             </button>

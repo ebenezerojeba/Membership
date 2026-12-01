@@ -45,6 +45,7 @@ APC_Members_Register.csv
 *.xlsx
 *.xls
 *.csv
+*.docx
 .env
 .env.local
 /data/
