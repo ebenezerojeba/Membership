@@ -14,7 +14,7 @@ export function SiteFooter() {
           </p>
           <p className="mt-6 flex max-w-sm items-start gap-2 text-xs leading-relaxed text-white/50">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" />
-            Individual membership records are confidential and processed in line with the Nigeria Data Protection Act 2023. Only aggregate figures are published on this website.
+            Individual membership records are confidential and processed in line with the Nigeria Data Protection Act 2023. Member lists are never published on this website.
           </p>
         </div>
         <div>

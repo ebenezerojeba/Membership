@@ -56,6 +56,11 @@ const SiteSettingsSchema = new Schema(
       showWardCounts: { type: Boolean, default: false },
       showTrend: { type: Boolean, default: true },
     },
+    // public self-service check: off until the secretariat approves it
+    membershipCheck: {
+      enabled: { type: Boolean, default: false },
+      notice: { type: String, default: "" },
+    },
     updatedBy: { type: Schema.Types.ObjectId, ref: "AdminUser" },
   },
   { timestamps: true },

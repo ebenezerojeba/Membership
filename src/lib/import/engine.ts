@@ -96,7 +96,9 @@ async function flushAnalyzeBatch(job: ImportJobDoc, staged: StagingInsert[], qua
       await ImportStagingRow.collection.insertMany(docs, { ordered: false });
     } catch (err) {
       const writeErrors = extractWriteErrors(err);
-      if (!writeErrors) throw err;
+      // An empty list is NOT "all duplicates": a dropped connection reports no
+      // per-row errors, and swallowing it would silently skip the whole batch.
+      if (!writeErrors?.length) throw err;
       const dupIdx = writeErrors.filter((e) => e.code === 11000).map((e) => e.index);
       if (dupIdx.length !== writeErrors.length) throw err;
       // A duplicate key is either (a) the same row re-staged after a resume —
@@ -151,7 +153,14 @@ export async function analyzeSlice(jobId: string | Types.ObjectId, opts: { owner
     const now = new Date();
 
     const flush = async () => {
+      const rows = [...staged.map((x) => x.row), ...quarantine.map((x) => x.row)];
       await flushAnalyzeBatch(job, staged, quarantine, sourceRaw);
+      // Never move the checkpoint past rows that are not really in the database.
+      if (rows.length) {
+        const range = { jobId: job._id, row: { $gte: rows.reduce((a, b) => Math.min(a, b)), $lte: rows.reduce((a, b) => Math.max(a, b)) } };
+        const [inStaging, inQuarantine] = await Promise.all([ImportStagingRow.countDocuments(range), ImportRowError.countDocuments(range)]);
+        if (inStaging + inQuarantine !== rows.length) throw new Error(`Batch incomplete: ${inStaging + inQuarantine} of ${rows.length} rows stored (rows ${range.row.$gte}-${range.row.$lte})`);
+      }
       await ImportJob.updateOne(
         { _id: job._id },
         { $set: { "progress.checkpointRow": lastRow, "progress.updatedAt": new Date() }, $inc: { "progress.rowsRead": staged.length + quarantine.filter((q) => !q.issues.includes("duplicate_member_id_in_file")).length } },
@@ -363,6 +372,22 @@ async function finalizeJob(jobId: Types.ObjectId) {
   // so retries can never inflate the report.
   const inserted = await Member.countDocuments({ "source.jobId": jobId, createdAt: { $gte: job.confirmedAt ?? job.createdAt } });
   const valid = job.summary?.validRows ?? 0;
+  // Before the checked rows are deleted, prove every one of them became a member.
+  const fromThisJob = job.policy === "skip_existing" ? inserted : await Member.countDocuments({ "source.jobId": jobId });
+  const stagedCount = await ImportStagingRow.countDocuments({ jobId });
+  if (fromThisJob < valid || stagedCount < valid) {
+    const [missing] = await ImportStagingRow.aggregate<{ row: number }>([
+      { $match: { jobId } },
+      { $lookup: { from: Member.collection.name, localField: "memberId", foreignField: "memberId", pipeline: [{ $project: { _id: 1 } }], as: "m" } },
+      { $match: { m: { $size: 0 } } },
+      { $group: { _id: null, row: { $min: "$row" } } },
+    ]).allowDiskUse(true);
+    if (missing) {
+      await ImportJob.updateOne({ _id: jobId }, { $set: { "progress.commitCheckpointRow": missing.row - 1 } });
+      throw new Error(`Some members are missing from row ${missing.row}; the import will continue from there`);
+    }
+    if (stagedCount < valid) throw new Error(`Only ${stagedCount} of ${valid} checked rows are present; refusing to mark the import complete`);
+  }
   const result =
     job.policy === "skip_existing"
       ? { inserted, updated: 0, skippedExisting: Math.max(0, valid - inserted), failed: 0 }
