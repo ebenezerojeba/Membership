@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Target, Eye, UserRound } from "lucide-react";
 import { Container, PageHero, SectionHeading, EmptyNotice } from "@/components/public/sections";
 import { getPublishedLeaders, getSiteSettings } from "@/lib/services/public";
@@ -21,6 +22,9 @@ export default async function AboutPage() {
             {ORG_BACKGROUND.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
+            <p>
+              <Link href="/constitution" className="font-semibold text-primary hover:underline">Read the party constitution: aims, membership and organisation</Link>
+            </p>
           </div>
         </Container>
       </section>

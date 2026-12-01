@@ -21,6 +21,7 @@ export function SiteFooter() {
           <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Explore</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link className="hover:text-white" href="/about">About APC Lagos</Link></li>
+            <li><Link className="hover:text-white" href="/constitution">Party constitution</Link></li>
             <li><Link className="hover:text-white" href="/lgas">Local Government Areas</Link></li>
             <li><Link className="hover:text-white" href="/lcdas">LCDAs</Link></li>
             <li><Link className="hover:text-white" href="/news">News &amp; announcements</Link></li>
